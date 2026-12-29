@@ -52,6 +52,7 @@ nodejs-lts-krypton
 noto-fonts
 noto-fonts-emoji
 ntfs-3g
+opencode
 os-prober
 pacman-contrib
 pipewire
