@@ -168,3 +168,12 @@ bindsym --locked XF86MonBrightnessDown exec brightnessctl -n2 set 5%-
 bindsym --locked XF86MonBrightnessUp   exec brightnessctl set 5%+
 
 include /etc/sway/config.d/*
+
+### External Mouse & Fullscreen Idle Inhibit
+input "type:pointer" {
+    accel_profile flat
+    pointer_accel 0.2
+}
+
+for_window [app_id=".*"] inhibit_idle fullscreen
+for_window [class=".*"] inhibit_idle fullscreen
