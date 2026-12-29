@@ -1,0 +1,12 @@
+[Default Applications]
+inode/directory=nemo.desktop
+image/png=imv.desktop
+image/jpeg=imv.desktop
+image/webp=imv.desktop
+image/gif=imv.desktop
+video/mp4=mpv.desktop
+video/x-matroska=mpv.desktop
+video/webm=mpv.desktop
+
+[Added Associations]
+inode/directory=nemo.desktop;
