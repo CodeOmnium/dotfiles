@@ -186,4 +186,4 @@ for_window [app_id="xdg-desktop-portal-gtk"] floating enable
 
 ### Task Manager (btop popup on Ctrl+Shift+Esc)
 for_window [app_id="btop-popup"] floating enable, resize set 1100 680, move position center
-bindsym Ctrl+Shift+Escape exec sh -c 'if pgrep -f "[f]oot -a btop-popup" >/dev/null; then pkill -f "[f]oot -a btop-popup"; else exec foot -a btop-popup btop; fi'
+bindsym Ctrl+Shift+Escape exec ~/.local/bin/btop-toggle
