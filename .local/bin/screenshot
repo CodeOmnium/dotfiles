@@ -1,0 +1,27 @@
+#!/bin/sh
+set -e
+
+dir="$HOME/Pictures/Screenshots"
+mkdir -p "$dir"
+file="$dir/screenshot_$(date +%Y-%m-%d_%H-%M-%S).png"
+
+case "$1" in
+  region)
+    geom=$(slurp -d -b '#11131880' -c '#5294e2ff' -s '#5294e220' -w 2) || exit 0
+    [ -n "$geom" ] || exit 0
+    grim -g "$geom" "$file"
+    ;;
+  full)
+    grim "$file"
+    ;;
+  *)
+    echo "Usage: screenshot {region|full}" >&2
+    exit 1
+    ;;
+esac
+
+wl-copy --type image/png < "$file"
+
+if command -v notify-send >/dev/null 2>&1; then
+  notify-send -i "$file" "Screenshot saved" "$(basename "$file") (copied to clipboard)"
+fi

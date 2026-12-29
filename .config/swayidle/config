@@ -1,0 +1,4 @@
+timeout 300 'pgrep -x gtklock || gtklock -d'
+timeout 360 'swaymsg "output * power off"' resume 'swaymsg "output * power on"'
+before-sleep 'pgrep -x gtklock || gtklock -d'
+after-resume 'swaymsg "output * power on"'

@@ -1,0 +1,115 @@
+@define-color bg       #111318;
+@define-color surface  #1a1e26;
+@define-color border   #262c38;
+@define-color fg       #e6eaf2;
+@define-color muted    #7f8899;
+@define-color accent   #5294e2;
+@define-color ok       #98c379;
+@define-color warn     #e5c07b;
+@define-color urgent   #e06c75;
+
+* {
+  font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font Mono", monospace;
+  font-size: 12px;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+}
+
+window#waybar {
+  background-color: @bg;
+  color: @fg;
+  border-bottom: 1px solid @border;
+}
+
+#workspaces button {
+  padding: 0 10px;
+  color: @muted;
+  background-color: transparent;
+  border-bottom: 2px solid transparent;
+}
+
+#workspaces button:hover {
+  background-color: @surface;
+  color: @fg;
+}
+
+#workspaces button.focused {
+  color: @fg;
+  background-color: @surface;
+  border-bottom: 2px solid @accent;
+}
+
+#workspaces button.urgent {
+  color: @bg;
+  background-color: @urgent;
+}
+
+#mode {
+  background-color: @accent;
+  color: @bg;
+  padding: 0 10px;
+  font-weight: bold;
+}
+
+#clock {
+  color: @fg;
+  font-weight: bold;
+  padding: 0 12px;
+}
+
+#network,
+#pulseaudio,
+#backlight,
+#battery,
+#tray {
+  background-color: @surface;
+  color: @fg;
+  padding: 0 10px;
+  margin: 4px 0;
+  border-radius: 4px;
+}
+
+#tray {
+  margin-right: 6px;
+}
+
+#network:hover,
+#pulseaudio:hover,
+#backlight:hover,
+#battery:hover {
+  background-color: @border;
+}
+
+#network.disconnected,
+#pulseaudio.muted {
+  color: @muted;
+}
+
+#battery.charging,
+#battery.plugged {
+  color: @ok;
+}
+
+#battery.warning:not(.charging) {
+  color: @warn;
+}
+
+#battery.critical:not(.charging) {
+  color: @urgent;
+  font-weight: bold;
+}
+
+tooltip {
+  background-color: @bg;
+  border: 1px solid @border;
+  border-radius: 6px;
+}
+
+tooltip label {
+  color: @fg;
+}
+
+#network {
+  min-width: 145px;
+}
