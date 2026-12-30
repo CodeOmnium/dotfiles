@@ -14,8 +14,10 @@
     "network",
     "pulseaudio",
     "backlight",
+    "power-profiles-daemon",
     "battery",
-    "tray"
+    "tray",
+    "custom/power"
   ],
   "sway/workspaces": {
     "disable-scroll": true,
@@ -76,5 +78,27 @@
   },
   "tray": {
     "spacing": 8
+  },
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip-format": "Power profile: {profile}\nCPU driver: {cpu_driver}\nPlatform driver: {platform_driver}",
+    "tooltip": true,
+    "format-icons": {
+      "default": "󰾅",
+      "performance": "󰓅",
+      "balanced": "󰾅",
+      "power-saver": "󰾆"
+    }
+  },
+  "custom/power": {
+    "format": "󰐥",
+    "tooltip-format": "Power Menu",
+    "menu": "on-click",
+    "menu-file": "~/.config/waybar/power_menu.xml",
+    "menu-actions": {
+      "suspend": "systemctl suspend",
+      "reboot": "systemctl reboot",
+      "shutdown": "systemctl poweroff"
+    }
   }
 }

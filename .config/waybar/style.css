@@ -61,7 +61,9 @@ window#waybar {
 #network,
 #pulseaudio,
 #backlight,
+#power-profiles-daemon,
 #battery,
+#custom-power,
 #tray {
   background-color: @surface;
   color: @fg;
@@ -112,4 +114,30 @@ tooltip label {
 
 #network {
   min-width: 145px;
+}
+
+#power-profiles-daemon.performance {
+  color: #5294e2;
+}
+
+#custom-power:hover {
+  color: #e06c75;
+}
+
+menu {
+  background: #111318;
+  color: #e6eaf2;
+  border: 1px solid #1a1e26;
+  border-radius: 6px;
+  padding: 4px;
+}
+
+menuitem {
+  border-radius: 4px;
+  padding: 6px 12px;
+}
+
+menuitem:hover {
+  background: #5294e2;
+  color: #111318;
 }
