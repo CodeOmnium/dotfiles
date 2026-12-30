@@ -11,6 +11,7 @@ cliphist
 cmake
 earlyoom
 efibootmgr
+fastfetch
 fd
 ffmpegthumbnailer
 firefox
@@ -18,6 +19,8 @@ foot
 foot-terminfo
 fzf
 git
+greetd
+greetd-regreet
 grim
 grub
 grub-btrfs
@@ -28,6 +31,7 @@ gvfs-mtp
 imv
 inotify-tools
 iw
+jq
 less
 libnotify
 libva-utils
@@ -36,7 +40,6 @@ linux-firmware-amd
 linux-firmware-amdgpu
 linux-firmware-realtek
 linux-lts
-ly
 mako
 man-db
 man-pages
@@ -60,7 +63,11 @@ pipewire-alsa
 pipewire-pulse
 pnpm
 polkit-gnome
+poppler
 power-profiles-daemon
+python-adblock
+qt6-wayland
+qutebrowser
 reflector
 rofi
 rust
@@ -77,9 +84,11 @@ ufw
 unzip
 vulkan-radeon
 waybar
+webkit2gtk-4.1
 wireless-regdb
 wireplumber
 wl-clipboard
+wlsunset
 xclip
 xdg-desktop-portal
 xdg-desktop-portal-gtk
@@ -88,6 +97,8 @@ xdg-utils
 xorg-server
 xorg-xauth
 xorg-xinit
+yazi
+yt-dlp
 zoxide
 zram-generator
 zsh

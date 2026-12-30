@@ -44,7 +44,7 @@ bar {
 input "type:touchpad" {
     tap enabled
     dwt enabled
-    pointer_accel 0.12
+    pointer_accel 0.1
 }
 
 input "type:keyboard" {
@@ -187,3 +187,7 @@ for_window [app_id="xdg-desktop-portal-gtk"] floating enable
 ### Task Manager (btop popup on Ctrl+Shift+Esc)
 for_window [app_id="btop-popup"] floating enable, resize set 1100 680, move position center
 bindsym Ctrl+Shift+Escape exec ~/.local/bin/btop-toggle
+
+# Night light (07:00 sunrise, 19:00 sunset, 4500K night / 6500K day)
+exec wlsunset -S 07:00 -s 19:00 -t 4500 -T 6500
+bindsym $mod+Mod1+n exec pkill -USR1 wlsunset
