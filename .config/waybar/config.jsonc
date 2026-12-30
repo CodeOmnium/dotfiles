@@ -30,7 +30,17 @@
   },
   "clock": {
     "format": "{:%d %b · %I:%M %p}",
-    "tooltip-format": "<tt><small>{calendar}</small></tt>"
+    "tooltip-format": "{:%A, %d %B %Y}\n\n<tt><small>{calendar}</small></tt>",
+    "tooltip": true,
+    "calendar": {
+      "mode": "month",
+      "format": {
+        "months": "<span color='#e6eaf2'><b>{}</b></span>",
+        "weekdays": "<span color='#7b8496'><b>{}</b></span>",
+        "days": "<span color='#e6eaf2'>{}</span>",
+        "today": "<span color='#5294e2'><b><u>{}</u></b></span>"
+      }
+    }
   },
   "network": {
     "interval": 2,
