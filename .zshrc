@@ -45,3 +45,13 @@ source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zs
 dotfiles() {
   git --git-dir="$HOME/.dotfiles/" --work-tree="$HOME" "$@"
 }
+
+# Yazi wrapper: press 'q' to cd into the last visited directory ('Q' to stay)
+function y() {
+  local tmp cwd
+  tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
+  command yazi "$@" --cwd-file="$tmp"
+  IFS= read -r -d '' cwd < "$tmp"
+  [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
+  command rm -f -- "$tmp"
+}
