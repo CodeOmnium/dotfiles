@@ -58,6 +58,7 @@ window#waybar {
   padding: 0 12px;
 }
 
+#custom-temp,
 #network,
 #pulseaudio,
 #backlight,
@@ -140,4 +141,12 @@ menuitem {
 menuitem:hover {
   background: #5294e2;
   color: #111318;
+}
+
+#custom-temp.warning {
+  color: #e5c07b;
+}
+
+#custom-temp.critical {
+  color: #e06c75;
 }

@@ -1,0 +1,53 @@
+#!/bin/sh
+SHOW_AT="${WAYBAR_TEMP_SHOW:-75}"
+HIDE_AT="${WAYBAR_TEMP_HIDE:-70}"
+CRIT_AT="${WAYBAR_TEMP_CRIT:-85}"
+STATE="${XDG_RUNTIME_DIR:-/tmp}/waybar-temp-hot"
+
+cpu=""
+gpu=""
+
+for d in /sys/class/hwmon/hwmon*; do
+  [ -r "$d/name" ] || continue
+  read -r name < "$d/name"
+  case "$name" in
+    k10temp)
+      if [ -r "$d/temp1_input" ] && read -r raw < "$d/temp1_input" 2>/dev/null; then
+        cpu=$((raw / 1000))
+      fi
+      ;;
+    amdgpu)
+      if [ -r "$d/temp1_input" ] && read -r raw < "$d/temp1_input" 2>/dev/null; then
+        gpu=$((raw / 1000))
+      fi
+      ;;
+  esac
+done
+
+max=0
+[ -n "$cpu" ] && [ "$cpu" -gt "$max" ] && max="$cpu"
+[ -n "$gpu" ] && [ "$gpu" -gt "$max" ] && max="$gpu"
+
+if [ "$max" -ge "$SHOW_AT" ]; then
+  [ -z "${WAYBAR_TEMP_SHOW:-}" ] && : > "$STATE"
+  active=1
+elif [ -z "${WAYBAR_TEMP_SHOW:-}" ] && [ -f "$STATE" ] && [ "$max" -gt "$HIDE_AT" ]; then
+  active=1
+else
+  [ -z "${WAYBAR_TEMP_SHOW:-}" ] && [ -f "$STATE" ] && rm -f "$STATE"
+  active=0
+fi
+
+if [ "$active" -eq 0 ]; then
+  printf '{"text":""}\n'
+  exit 0
+fi
+
+if [ "$max" -ge "$CRIT_AT" ]; then
+  cls="critical"
+else
+  cls="warning"
+fi
+
+tip="CPU: ${cpu:-N/A}°C\\nGPU: ${gpu:-N/A}°C"
+printf '{"text":"󰔏 %s°C","tooltip":"%s","class":"%s"}\n' "$max" "$tip" "$cls"
