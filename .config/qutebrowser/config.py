@@ -122,3 +122,12 @@ c.content.notifications.enabled = False
 c.content.geolocation = False
 c.content.register_protocol_handler = False
 c.content.javascript.clipboard = "access"
+
+# Side-by-side browsing
+# qutebrowser 3.7.0 has no in-window split view; Sway tiles separate windows.
+# `,s` moves the current tab into a new window (needs at least 2 tabs).
+config.bind(",s", "tab-give")
+# `,S` clones the current page (with history) into a new window.
+config.bind(",S", "tab-clone --window")
+# `,t` pulls a tab from another window into this one (completion shows win_id/index).
+config.bind(",t", "cmd-set-text -s :tab-take")
