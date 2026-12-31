@@ -1,4 +1,4 @@
-config.load_autoconfig(False)
+config.load_autoconfig(True)
 
 # Core behavior & privacy
 c.auto_save.session = True
@@ -116,3 +116,9 @@ config.bind("gO", "cmd-set-text :open {url:pretty}")
 
 config.bind("f", "hint all tab")
 config.bind("F", "hint")
+
+# Silence repetitive website permission prompts
+c.content.notifications.enabled = False
+c.content.geolocation = False
+c.content.register_protocol_handler = False
+c.content.javascript.clipboard = "access"
