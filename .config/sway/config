@@ -62,6 +62,9 @@ exec wl-paste --type image --watch cliphist store
 ### Core Keybindings
 floating_modifier $mod normal
 
+bindsym Alt+Tab         focus next
+bindsym Alt+Shift+Tab   focus prev
+
 bindsym $mod+t            exec $term
 bindsym $mod+e            exec $filemanager
 bindsym $mod+space        exec $menu
@@ -168,6 +171,9 @@ bindsym --locked XF86MonBrightnessDown exec brightnessctl -n2 set 5%-
 bindsym --locked XF86MonBrightnessUp   exec brightnessctl set 5%+
 
 include /etc/sway/config.d/*
+
+# Export session environment to systemd --user and D-Bus activation
+exec dbus-update-activation-environment --systemd SSH_AUTH_SOCK MOZ_ENABLE_WAYLAND ELECTRON_OZONE_PLATFORM_HINT QT_QPA_PLATFORM
 
 ### External Mouse & Fullscreen Idle Inhibit
 input "type:pointer" {
