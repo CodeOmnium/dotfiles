@@ -30,7 +30,8 @@ c.fonts.default_family = "JetBrainsMono Nerd Font"
 c.fonts.default_size = "10pt"
 c.colors.webpage.preferred_color_scheme = "dark"
 c.colors.webpage.bg = "#111318"
-c.colors.webpage.darkmode.enabled = False
+c.colors.webpage.darkmode.enabled = True
+c.colors.webpage.darkmode.policy.images = "never"
 
 # Flat Dark Palette (#111318 bg, #1a1e26 surface, #5294e2 accent)
 bg = "#111318"
