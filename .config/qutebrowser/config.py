@@ -16,7 +16,7 @@ c.editor.command = ["foot", "-e", "nvim", "{file}", "-c", "normal {line}G{column
 
 # Fast search bangs (use with `o` or `O`, e.g., `O aw sway`)
 c.url.searchengines = {
-    "DEFAULT": "https://duckduckgo.com/?q={}",
+    "DEFAULT": "https://www.google.com/search?q={}",
     "g": "https://www.google.com/search?q={}",
     "aw": "https://wiki.archlinux.org/index.php?search={}",
     "gh": "https://github.com/search?q={}",
