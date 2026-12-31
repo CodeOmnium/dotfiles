@@ -55,3 +55,6 @@ function y() {
   [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
   command rm -f -- "$tmp"
 }
+
+# Local untracked API keys and secrets
+[ -f "$HOME/.config/env/secrets.env" ] && source "$HOME/.config/env/secrets.env"
