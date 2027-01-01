@@ -27,7 +27,7 @@ c.url.searchengines = {
 
 # Fonts & Dark Mode
 c.fonts.default_family = "JetBrainsMono Nerd Font"
-c.fonts.default_size = "10pt"
+c.fonts.default_size = "11pt"
 c.colors.webpage.preferred_color_scheme = "dark"
 c.colors.webpage.bg = "#111318"
 c.colors.webpage.darkmode.enabled = True
@@ -131,3 +131,81 @@ config.bind(",s", "tab-give")
 config.bind(",S", "tab-clone --window")
 # `,t` pulls a tab from another window into this one (completion shows win_id/index).
 config.bind(",t", "cmd-set-text -s :tab-take")
+
+# --- Windows/Chrome-style navigation (normal mode) ---
+config.bind("<Ctrl-l>", "cmd-set-text -s :open")          # address bar (current tab)
+config.bind("<Ctrl-k>", "cmd-set-text -s :open")          # Chrome alias for address bar
+config.bind("<Ctrl-f>", "cmd-set-text /")                 # find in page (was scroll down a page)
+config.bind("<Ctrl-g>", "search-next")                    # next find match
+config.bind("<Ctrl-Shift-g>", "search-prev")              # previous find match
+config.bind("<F3>", "search-next")
+config.bind("<Shift-F3>", "search-prev")
+config.bind("<Ctrl-r>", "reload")
+config.bind("<Ctrl-Shift-r>", "reload -f")                # hard reload
+config.bind("<Ctrl-t>", "cmd-set-text -s :open -t")       # new tab + address bar (same as `o`)
+config.bind("<Alt-Left>", "back")
+config.bind("<Alt-Right>", "forward")
+config.bind("<Ctrl-Tab>", "tab-next")
+config.bind("<Ctrl-Shift-Tab>", "tab-prev")
+config.bind("<Ctrl-1>", "tab-focus 1")
+config.bind("<Ctrl-2>", "tab-focus 2")
+config.bind("<Ctrl-3>", "tab-focus 3")
+config.bind("<Ctrl-4>", "tab-focus 4")
+config.bind("<Ctrl-5>", "tab-focus 5")
+config.bind("<Ctrl-6>", "tab-focus 6")
+config.bind("<Ctrl-7>", "tab-focus 7")
+config.bind("<Ctrl-8>", "tab-focus 8")
+config.bind("<Ctrl-9>", "tab-focus -1")                   # last tab, like Chrome
+config.bind("<Ctrl-d>", "bookmark-add")
+config.bind("<Ctrl-h>", "history")
+config.bind("<Alt-Home>", "home")                         # preserves old Ctrl+H = home
+config.bind("<Ctrl-+>", "zoom-in")
+config.bind("<Ctrl-=>", "zoom-in")                        # same chord without Shift
+config.bind("<Ctrl-->", "zoom-out")
+config.bind("<Ctrl-0>", "zoom")                           # reset to default zoom
+config.bind("<F12>", "devtools")
+config.bind("<Ctrl-Shift-O>", "bookmark-list")            # qute://bookmarks
+config.bind("<Alt-F4>", "close")                          # Windows close-window habit
+
+# --- Browser-like behavior ---
+c.downloads.location.prompt = False          # auto-save to /home/codeomnium/Downloads
+c.session.lazy_restore = True               # restored tabs load when focused
+c.url.start_pages = ["qute://start"]        # local start page (zero network)
+c.url.default_page = "qute://start"         # Ctrl+T / new window default (zero network)
+c.completion.open_categories = ["searchengines", "quickmarks", "bookmarks", "history"]
+c.content.prefers_reduced_motion = True     # force prefers-reduced-motion on sites
+
+# --- Windows/Chrome-style navigation in insert mode too ---
+_insert_binds = {
+    "<Ctrl-l>": "cmd-set-text -s :open",
+    "<Ctrl-f>": "cmd-set-text /",
+    "<Ctrl-d>": "bookmark-add",
+    "<Ctrl-r>": "reload",
+    "<Ctrl-Shift-r>": "reload -f",
+    "<Ctrl-t>": "cmd-set-text -s :open -t",
+    "<Ctrl-w>": "tab-close",
+    "<Ctrl-Shift-t>": "undo",
+    "<Ctrl-Tab>": "tab-next",
+    "<Ctrl-Shift-Tab>": "tab-prev",
+    "<Alt-Left>": "back",
+    "<Alt-Right>": "forward",
+    "<Ctrl-+>": "zoom-in",
+    "<Ctrl-=>": "zoom-in",
+    "<Ctrl-->": "zoom-out",
+    "<Ctrl-0>": "zoom",
+}
+for _key, _cmd in _insert_binds.items():
+    config.bind(_key, _cmd, mode="insert")
+for _i in range(1, 9):
+    config.bind(f"<Ctrl-{_i}>", f"tab-focus {_i}", mode="insert")
+config.bind("<Ctrl-9>", "tab-focus -1", mode="insert")
+
+# --- Visual polish ---
+c.tabs.title.format = "{audio}{current_title}"   # drop the "1: " prefix
+c.keyhint.delay = 250                            # keyhint popup appears faster
+c.colors.contextmenu.menu.bg = surface
+c.colors.contextmenu.menu.fg = fg
+c.colors.contextmenu.selected.bg = accent
+c.colors.contextmenu.selected.fg = bg
+c.colors.contextmenu.disabled.bg = bg
+c.colors.contextmenu.disabled.fg = muted
