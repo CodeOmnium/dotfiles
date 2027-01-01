@@ -27,7 +27,7 @@ c.url.searchengines = {
 
 # Fonts & Dark Mode
 c.fonts.default_family = "JetBrainsMono Nerd Font"
-c.fonts.default_size = "11pt"
+c.fonts.default_size = "10pt"
 c.colors.webpage.preferred_color_scheme = "dark"
 c.colors.webpage.bg = "#111318"
 c.colors.webpage.darkmode.enabled = True
