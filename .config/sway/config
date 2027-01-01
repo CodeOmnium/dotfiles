@@ -28,8 +28,11 @@ set $urgent      #e06c75
 ### Appearance & Output
 output * bg $wallpaper fill
 
-default_border pixel 2
-default_floating_border pixel 2
+# Thin 1px borders; hide edges against the screen so a single window is frameless
+# and tiled windows only show their shared seams (focused seam stays accent blue).
+default_border pixel 1
+default_floating_border pixel 1
+hide_edge_borders both
 # class                 border    background  text    indicator  child_border
 client.focused          $accent   $surface    $fg     $accent    $accent
 client.focused_inactive $border   $bg         $muted  $border    $border
