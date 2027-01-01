@@ -130,7 +130,7 @@ bindsym $mod+Ctrl+Right    workspace next_on_output
 bindsym $mod+bracketleft   workspace prev_on_output
 bindsym $mod+bracketright  workspace next_on_output
 bindsym $mod+grave         workspace back_and_forth
-bindsym $mod+Tab           exec $HOME/.local/bin/workspace-switcher
+bindsym $mod+Tab           workspace back_and_forth
 
 # Touchpad: 3-finger swipe left/right = next/prev workspace, up = switcher
 bindgesture swipe:3:left   workspace next_on_output
