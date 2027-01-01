@@ -1,0 +1,27 @@
+#!/bin/sh
+# Rofi workspace switcher for Sway (Win+Tab / 3-finger swipe up).
+# Lists open workspaces with window counts; picks one to switch to.
+set -eu
+
+ws=$(swaymsg -t get_workspaces)
+tree=$(swaymsg -t get_tree)
+
+current=$(printf '%s\n' "$ws" | jq -r '.[] | select(.focused) | .name')
+counts=$(printf '%s\n' "$tree" | jq -c '
+  def wins:
+    if .type == "con" and ((.app_id // "") != "" or (.window // 0) != 0) then 1
+    else ([ ((.nodes // [])[]), ((.floating_nodes // [])[]) ] | map(wins) | add // 0) end;
+  [.. | objects | select(.type? == "workspace")] | map({key: .name, value: wins}) | from_entries
+')
+
+choice=$(printf '%s\n' "$ws" | jq -r --arg cur "$current" --argjson counts "$counts" '
+  sort_by(.num, .name)[]
+  | [if .name == $cur then "●" else "○" end, .name,
+      (($counts[.name] // 0) as $n
+       | if $n == 0 then "empty" elif $n == 1 then "1 window" else "\($n) windows" end)]
+  | join("\t")
+' | rofi -dmenu -p Workspaces -i -no-custom -display-columns 1,2,3) || exit 0
+
+[ -n "$choice" ] || exit 0
+name=$(printf '%s\n' "$choice" | cut -f2)
+exec swaymsg -q workspace "$name"
