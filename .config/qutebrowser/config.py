@@ -44,8 +44,8 @@ red = "#e06c75"
 
 c.colors.statusbar.normal.bg = bg
 c.colors.statusbar.normal.fg = fg
-c.colors.statusbar.insert.bg = accent
-c.colors.statusbar.insert.fg = bg
+c.colors.statusbar.insert.bg = "#143550"   # calm slate-blue insert bar (not full accent)
+c.colors.statusbar.insert.fg = fg
 c.colors.statusbar.command.bg = bg
 c.colors.statusbar.command.fg = fg
 c.colors.statusbar.passthrough.bg = green
@@ -64,7 +64,7 @@ c.colors.tabs.selected.even.bg = surface
 c.colors.tabs.selected.odd.fg = accent
 c.colors.tabs.selected.even.fg = accent
 c.colors.tabs.indicator.start = accent
-c.colors.tabs.indicator.stop = green
+c.colors.tabs.indicator.stop = bg        # hide the "loaded" tick at rest; loading still shows accent, errors stay red
 c.colors.tabs.indicator.error = red
 
 c.colors.completion.odd.bg = bg
@@ -170,9 +170,11 @@ config.bind("<Alt-F4>", "close")                          # Windows close-window
 # --- Browser-like behavior ---
 c.downloads.location.prompt = False          # auto-save to /home/codeomnium/Downloads
 c.session.lazy_restore = True               # restored tabs load when focused
-c.url.start_pages = ["qute://start"]        # local start page (zero network)
-c.url.default_page = "qute://start"         # Ctrl+T / new window default (zero network)
+c.url.start_pages = ["file:///home/codeomnium/.config/qutebrowser/startpage.html"]  # local themed start page (zero network)
+c.url.default_page = "file:///home/codeomnium/.config/qutebrowser/startpage.html"   # Ctrl+T / new window default (zero network)
 c.completion.open_categories = ["searchengines", "quickmarks", "bookmarks", "history"]
+c.completion.height = "35%"
+c.completion.shrink = True
 c.content.prefers_reduced_motion = True     # force prefers-reduced-motion on sites
 
 # --- Windows/Chrome-style navigation in insert mode too ---

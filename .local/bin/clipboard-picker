@@ -1,0 +1,42 @@
+#!/bin/sh
+# Win+V clipboard history picker.
+# Text entries show their text; image entries are decoded to a private temp dir
+# and shown as thumbnails by rofi (dmenu row option: \0icon\x1f<file>).
+set -eu
+umask 077
+
+tmp=$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/cliphist-rofi.XXXXXX") || exit 1
+trap 'rm -rf "$tmp"' 0 1 2 15
+
+list=$(cliphist list) || exit 1
+[ -n "$list" ] || exit 0
+
+tab=$(printf '\t')
+printf '%s\n' "$list" | while IFS="$tab" read -r id content; do
+    [ -n "$id" ] || continue
+    case "$content" in
+        '[[ binary data '*)
+            file="$tmp/$id.png"
+            if cliphist decode "$id" > "$file" 2>/dev/null; then
+                label=$(printf '%s' "$content" | awk '{
+                    if ($1 == "[[" && $2 == "binary" && $3 == "data") {
+                        if ($7 ~ /^[0-9]+x[0-9]+$/) print "Image " $7 " \302\267 " $4 " " $5;
+                        else print "Image \302\267 " $4 " " $5;
+                    } else print;
+                }')
+                printf '%s\t%s\0icon\x1f%s\n' "$id" "$label" "$file"
+            fi
+            ;;
+        *)
+            printf '%s\t%s\n' "$id" "$content"
+            ;;
+    esac
+done > "$tmp/input"
+
+sel=$(rofi -config "$HOME/.config/rofi/clipboard.rasi" \
+    -dmenu -show-icons -i -no-custom -p Clipboard -input "$tmp/input") || exit 0
+[ -n "$sel" ] || exit 0
+
+id=$(printf '%s\n' "$sel" | cut -f1)
+[ -n "$id" ] || exit 0
+cliphist decode "$id" | wl-copy

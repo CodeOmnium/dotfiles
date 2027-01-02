@@ -12,7 +12,7 @@
 window {
     width: 520px;
     background-color: @bg;
-    border: 1px solid;
+    border: 2px solid;
     border-color: @border-col;
     border-radius: 6px;
     padding: 14px;

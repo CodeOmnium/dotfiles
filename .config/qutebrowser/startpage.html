@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Tab</title>
+<style>
+  :root {
+    --bg: #111318;
+    --surface: #1a1e26;
+    --border: #262c38;
+    --fg: #e6eaf2;
+    --muted: #7f8899;
+    --accent: #5294e2;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .box { width: min(680px, 88vw); }
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 0 0 6px;
+    letter-spacing: 0.5px;
+  }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 28px; }
+  form { display: flex; gap: 10px; margin-bottom: 26px; }
+  input[type=search] {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--fg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+  }
+  input[type=search]:focus { border-color: var(--accent); }
+  button {
+    padding: 0 20px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--bg);
+    background: var(--accent);
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    color: var(--fg);
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  a:hover { border-color: var(--accent); }
+  a span { color: var(--muted); font-size: 12px; }
+  .keys { margin-top: 26px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+  .key { color: var(--fg); }
+</style>
+</head>
+<body>
+  <main class="box">
+    <h1>qutebrowser</h1>
+    <div class="sub">Local start page · no network loaded</div>
+    <form action="https://www.google.com/search" method="get">
+      <input type="search" name="q" placeholder="Search the web">
+      <button type="submit">Search</button>
+    </form>
+    <nav class="links">
+      <a href="qute://bookmarks">Bookmarks<span>qute://bookmarks</span></a>
+      <a href="qute://history">History<span>qute://history</span></a>
+      <a href="qute://tabs">Open tabs<span>qute://tabs</span></a>
+      <a href="qute://settings">Settings<span>qute://settings</span></a>
+    </nav>
+    <div class="keys">
+      <span class="key">Ctrl+L</span> address bar · <span class="key">Ctrl+T</span> new tab · <span class="key">Ctrl+F</span> find · <span class="key">Ctrl+Shift+O</span> bookmarks
+    </div>
+  </main>
+</body>
+</html>

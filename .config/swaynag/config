@@ -1,0 +1,13 @@
+# Sway exit prompt — Flat Dark palette
+font=JetBrainsMono Nerd Font 10
+edge=top
+
+[warning]
+background=111318
+border=262c38
+border-bottom=5294e2
+text=e6eaf2
+button-background=1a1e26
+button-text=e6eaf2
+border-bottom-size=2
+message-padding=10

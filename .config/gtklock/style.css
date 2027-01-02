@@ -9,7 +9,9 @@
 window {
   font-family: "JetBrainsMono Nerd Font";
   background-color: @bg;
-  background-image: url("/home/codeomnium/Pictures/Wallpapers/wallpaper.png");
+  background-image:
+    linear-gradient(rgba(17, 19, 24, 0.72), rgba(17, 19, 24, 0.72)),
+    url("/home/codeomnium/Pictures/Wallpapers/wallpaper.png");
   background-size: cover;
   background-position: center;
   color: @fg;

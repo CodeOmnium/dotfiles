@@ -1,0 +1,16 @@
+/* Flat Dark palette overrides on top of adw-gtk3-dark / libadwaita
+ * (#111318 bg | #1a1e26 surface | #262c38 border | #e6eaf2 text | #5294e2 accent) */
+@define-color window_bg_color #111318;
+@define-color window_fg_color #e6eaf2;
+@define-color view_bg_color #111318;
+@define-color view_fg_color #e6eaf2;
+@define-color headerbar_bg_color #1a1e26;
+@define-color headerbar_fg_color #e6eaf2;
+@define-color sidebar_bg_color #111318;
+@define-color card_bg_color #1a1e26;
+@define-color card_fg_color #e6eaf2;
+@define-color popover_bg_color #1a1e26;
+@define-color popover_fg_color #e6eaf2;
+@define-color accent_bg_color #5294e2;
+@define-color accent_fg_color #111318;
+@define-color accent_color #5294e2;

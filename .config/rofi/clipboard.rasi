@@ -1,0 +1,21 @@
+/* Clipboard history picker: rofi dmenu with image previews.
+ * Used by ~/.local/bin/clipboard-picker (Win+V). */
+configuration {
+    show-icons: true;
+    font: "JetBrainsMono Nerd Font 11";
+    matching: "fuzzy";
+}
+
+@theme "~/.config/rofi/dark.rasi"
+
+window {
+    width: 760px;
+}
+
+listview {
+    lines: 5;
+}
+
+element-icon {
+    size: 64px;
+}
